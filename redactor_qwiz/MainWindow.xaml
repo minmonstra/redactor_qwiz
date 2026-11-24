@@ -21,34 +21,47 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Button Content="Назад" Grid.Row="0" Grid.Column="0" Width="100" Height="40" Background="#2196F3" Foreground="White" HorizontalAlignment="Left">
-            <Button.Resources>
-                <Style TargetType="Border">
-                    <Setter Property="CornerRadius" Value="20"/>
-                </Style>
-            </Button.Resources>
-        </Button>
+
         <TextBlock Text="Создание вопросов в qwiz" Grid.Row="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" FontWeight="Bold"/>
-        <TextBlock Text="Количество жизней" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+        <TextBlock Text="Количество жизней" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
         <Border CornerRadius="8" BorderBrush="#CCCCCC" BorderThickness="1" Background="White" Padding="8,4" x:Name="livesTextBox" Grid.Row="1" Grid.Column="1" Width="50" Height="30" HorizontalAlignment="Left" VerticalAlignment="Center">
-            <TextBox BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center"/>
+            <TextBox BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" x:Name="health"/>
         </Border>
-        <ListBox Grid.Row="2" Grid.ColumnSpan="3" Margin="100,0,100,0"/>
-        <Button Content="Добавить вопрос" Grid.Row="3" Grid.Column="0" Width="150" Height="40" Background="#4CAF50" Foreground="White" HorizontalAlignment="Center">
+        <ListBox ItemsSource="{Binding MyItems}" Grid.Row="2" Grid.ColumnSpan="3" Margin="100,0,100,0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.ColumnSpan="3">
+                        <TextBlock   x:Name="questions"/>
+                        <TextBlock   x:Name="answer1"/>
+                        <TextBlock  x:Name="answer2"/>
+                        <TextBlock   x:Name="answer3"/>
+                        <CheckBox x:Name="correctAnswer" Content="Правильный ответ"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Content="Добавить вопрос" Grid.Row="3" Grid.Column="0" Width="123" Height="40" Background="#4CAF50" Foreground="White" HorizontalAlignment="Left" x:Name="AddQuestionButton" Margin="10,7,0,7">
             <Button.Resources>
                 <Style TargetType="Border">
                     <Setter Property="CornerRadius" Value="20"/>
                 </Style>
             </Button.Resources>
         </Button>
-        <Button Content="Сохранить вопросы" Grid.Row="3" Grid.Column="1" Width="150" Height="40" Background="#4CAF50" Foreground="White"  HorizontalAlignment="Center">
+        <Button Content="Сохранить вопросы" Grid.Row="3" Grid.Column="1" Width="150" Height="40" Background="#4CAF50" Foreground="White"   x:Name="SaveQuestionsButton">
             <Button.Resources>
                 <Style TargetType="Border">
                     <Setter Property="CornerRadius" Value="20"/>
                 </Style>
             </Button.Resources>
         </Button>
-        <Button Content="Протестировать квиз" Grid.Row="3" Grid.Column="2" Width="150" Height="40" Background="#4CAF50" Foreground="White"  HorizontalAlignment="Center">
+        <Button Content="Удалить вопрос" Grid.Row="3" Grid.Column="0" Height="40" Background="#4CAF50" Foreground="White" x:Name="DeleteQuestionButton" Margin="138,7,8,7">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="20"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+        <Button Content="Протестировать квиз" Grid.Row="3" Grid.Column="2" Width="150" Height="40" Background="#4CAF50" Foreground="White"  HorizontalAlignment="Center" x:Name="TestQuizButton">
             <Button.Resources>
                 <Style TargetType="Border">
                     <Setter Property="CornerRadius" Value="20"/>
