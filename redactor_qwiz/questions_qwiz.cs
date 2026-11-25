@@ -20,16 +20,14 @@ namespace redactor_qwiz
             }
             public void DeleteQuestions(string questionText)
             {
-
-                questions_qwiz delet_question = null; // переменная типа questions_qwiz хранящий ссылку на обьект 
-                foreach (var question in Questions)
+                questions_qwiz delet_question = null; // переменная типа questions_qwiz хранящая ссылку на обьект
+                foreach (var q in Questions)
                 {
-                    if (question.Questions == questionText)
+                    if (q.Questions == questionText)
                     {
-                        delet_question = question;
+                        delet_question = q;
                         break;
                     }
-
                 }
                 if (delet_question != null)
                 {
@@ -40,16 +38,16 @@ namespace redactor_qwiz
             public List<string> GetListOfQuestions()
             {
                 List<string> questionNames = new List<string>();
-                foreach (var question in questions)
+                foreach (var q in Questions)
                 {
-                    questionNames.Add(question.Questions);
+                    questionNames.Add(q.Questions);  
                 }
                 return questionNames;
             }
 
             public void SaveToJson(string path)
             {
-                string json = JsonSerializer.Serialize(questions);
+                string json = JsonSerializer.Serialize(Questions);  
                 File.WriteAllText(path, json);
             }
 
@@ -57,7 +55,7 @@ namespace redactor_qwiz
             {
                 if (File.Exists(path))
                 {
-                    questions.Clear();
+                    Questions.Clear(); // Было: questions (с маленькой буквы)
                     string json = File.ReadAllText(path);
                     JsonDocument document = JsonDocument.Parse(json);
                     foreach (JsonElement questionElement in document.RootElement.EnumerateArray())
@@ -66,15 +64,12 @@ namespace redactor_qwiz
                         string answer1 = questionElement.GetProperty("Answer1").GetString();
                         string answer2 = questionElement.GetProperty("Answer2").GetString();
                         string answer3 = questionElement.GetProperty("Answer3").GetString();
-                        bool right_answer = questionElement.GetProperty("RightAnswer").GetBoolean();
+                        int right_answer = questionElement.GetProperty("RightAnswer").GetInt32(); // Было: bool и GetBoolean()
                         AddQuestions(questions, answer1, answer2, answer3, right_answer);
                     }
-
                 }
-
-
             }
         }
     }
 }
-}
+ 
