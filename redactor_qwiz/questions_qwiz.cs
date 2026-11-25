@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text.Json;
+using System.Collections.ObjectModel;
 using System.IO;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace redactor_qwiz
@@ -10,24 +11,20 @@ namespace redactor_qwiz
     {
         public class QuestionsList
         {
-            List<questions_qwiz> questions;
-            public QuestionsList()
-            {
-                questions = new List<questions_qwiz>();
-            }
+        public ObservableCollection<questions_qwiz> Questions { get; } = new ();
 
-            public void AddQuestions(string questions, string answer1, string answer2, string answer3, bool right_answer)
+            public void AddQuestions(string question, string answer1, string answer2,
+                                     string answer3, int rightAnswer)
             {
-                questions_qwiz question = new questions_qwiz(questions, answer1, answer2, answer3, right_answer);
-                questions.Add(question);
+                Questions.Add(new questions_qwiz(question, answer1, answer2, answer3, rightAnswer));
             }
-            public void DeleteQuestions(string name)
+            public void DeleteQuestions(string questionText)
             {
 
                 questions_qwiz delet_question = null; // переменная типа questions_qwiz хранящий ссылку на обьект 
-                foreach (var question in questions)
+                foreach (var question in Questions)
                 {
-                    if (question.Questions == name)
+                    if (question.Questions == questionText)
                     {
                         delet_question = question;
                         break;
@@ -36,7 +33,7 @@ namespace redactor_qwiz
                 }
                 if (delet_question != null)
                 {
-                    questions.Remove(delet_question);
+                    Questions.Remove(delet_question);
                 }
             }
 
