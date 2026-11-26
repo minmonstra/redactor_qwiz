@@ -7,7 +7,7 @@
         Width="950"
         FontFamily="pack://application:,,,/font/#EpilepsySans">
     <Window.Background>
-        <ImageBrush ImageSource="C:\Users\Margo\Desktop\redactor_qwiz\redactor_qwiz\zad.png"/>
+        <ImageBrush ImageSource="font/zad.png"/>
     </Window.Background>
 
     <Window.Resources>
@@ -21,7 +21,7 @@
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontFamily"
-                    Value="pack://application:,,,/font/#EpilepsySans"/>
+                    Value="font/#Epilepsy Sans"/>
         </Style>
 
         <!-- Неоновая кнопка -->
@@ -87,7 +87,7 @@
                        Foreground="#3d85c6"
                        HorizontalAlignment="Center"
                        Margin="0,5,0,10"
-                       FontFamily="pack://application:,,,/font/#EpilepsySans"/>
+                       FontFamily="font/#Epilepsy Sans"/>
  
             <Border Grid.Row="1" BorderBrush="#3d85c6" BorderThickness="3" CornerRadius="10"
         Padding="15,8" Margin="0,0,0,10">
@@ -114,7 +114,9 @@
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem">
                         <Setter Property="Margin" Value="5,6"/>
+                        <Setter Property="FontFamily" Value="font/#Epilepsy Sans"/>
                         <Setter Property="Template">
+                        
                             <Setter.Value>
                                 <ControlTemplate TargetType="ListBoxItem">
                                     <Border Background="#3d85c6" CornerRadius="14"
@@ -189,9 +191,9 @@
 
             <!-- Нижние кнопки -->
             <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-                <Button Content="Добавить вопрос" Style="{StaticResource NeonButton}" Click="Add_Click" Margin="8,0"/>
-                <Button Content="Сохранить" Style="{StaticResource NeonButton}" Click="Save_Click" Margin="8,0"/>
-                <Button Content="Протестировать" Style="{StaticResource NeonButton}" Click="Test_Click" Margin="8,0"/>
+                <Button Content="Добавить вопрос" Style="{StaticResource NeonButton}" Click="Add_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
+                <Button Content="Сохранить" Style="{StaticResource NeonButton}" Click="Save_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
+                <Button Content="Протестировать" Style="{StaticResource NeonButton}" Click="Test_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
             </StackPanel>
 
 

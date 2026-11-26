@@ -13,7 +13,7 @@
     <None Remove="zad.png" />
 
     <Resource Include="font\EpilepsySans.ttf" />
-    <Resource Include="zad.png" />
+    <Resource Include="font\zad.png" />
   </ItemGroup>
 
 </Project>
