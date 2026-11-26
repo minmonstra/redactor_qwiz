@@ -1,24 +1,57 @@
-﻿using System.Text;
+﻿using Microsoft.Win32;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using static redactor_qwiz.questions_list;
 
 namespace redactor_qwiz
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
+        private readonly QuestionsList _quiz = new QuestionsList();
+
         public MainWindow()
         {
             InitializeComponent();
+            QuestionsListBox.ItemsSource = _quiz.Questions;
+            Health.Text = _quiz.Lives.ToString();
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            _quiz.AddQuestions("", "", "", "", 1);
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as Button)?.DataContext is questions_qwiz q)
+                _quiz.Questions.Remove(q);
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            if (!int.TryParse(Health.Text, out int lives) || lives < 1)
+            {
+                MessageBox.Show("Некорректное количество жизней.");
+                return;
+            }
+            _quiz.Lives = lives;
+
+            SaveFileDialog dialog = new SaveFileDialog
+            {
+                Filter = "JSON файлы (*.json)|*.json",
+                FileName = "quiz.json"
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                _quiz.SaveToJson(dialog.FileName);
+                MessageBox.Show("Вопросы сохранены!");
+            }
+        }
+
+        private void Test_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Пока заглушка в дальнейшем запуск главной программы." );
         }
     }
 }
