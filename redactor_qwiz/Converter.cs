@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Media;
 
-namespace redactor_qwiz.font
-{ 
+namespace redactor_qwiz 
+{   
         public class BoolToBrushConverter : IValueConverter
         {
             public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

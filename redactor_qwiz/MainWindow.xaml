@@ -12,20 +12,18 @@
 
     <Window.Resources>
         <local:BoolToBrushConverter x:Key="CorrectBrush"/>
-
-        <!-- Скруглённый TextBox -->
-        <Style x:Key="NeonTextBox" TargetType="TextBox">
+ 
+        <Style x:Key="BlueTextBox" TargetType="TextBox">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="#3d85c6"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontFamily"
                     Value="font/#Epilepsy Sans"/>
         </Style>
-
-        <!-- Неоновая кнопка -->
-        <Style x:Key="NeonButton" TargetType="Button">
+ 
+        <Style x:Key="BlueButton" TargetType="Button">
             <Setter Property="Foreground" Value="#cfe2f3"/>
             <Setter Property="Background" Value="#3d85c6"/>
             <Setter Property="FontSize" Value="15"/>
@@ -103,7 +101,7 @@
                      
                         <TextBox x:Name="Health" TextAlignment="Center" Foreground="#3d85c6"
                      FontWeight="Bold" Background="Transparent" BorderThickness="0"
-                     VerticalContentAlignment="Center" Padding="2" FontSize="20"/>
+                     VerticalContentAlignment="Center" Padding="2" FontSize="20" FontFamily="font/#Epilepsy Sans"/>
                     </Border>
                 </Grid>
             </Border>
@@ -143,8 +141,8 @@
                             <Border Grid.Column="0" BorderThickness="1.5"
                                     CornerRadius="12" Background="#cfe2f3" Padding="10,6"
                                     VerticalAlignment="Center">
-                                <TextBox Style="{StaticResource NeonTextBox}"
-                                         Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBox Style="{StaticResource BlueTextBox}"
+                                         Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
                             </Border>
 
                             <!-- 3 ответа с чекбоксами -->
@@ -155,8 +153,8 @@
                                     <StackPanel Orientation="Horizontal">
                                         <RadioButton GroupName="{Binding Id}" VerticalAlignment="Center"
                                                      IsChecked="{Binding IsRight1, Mode=TwoWay}"/>
-                                        <TextBox Style="{StaticResource NeonTextBox}" Width="180"
-                                                 Text="{Binding Answer1, UpdateSourceTrigger=PropertyChanged}"/>
+                                        <TextBox Style="{StaticResource BlueTextBox}" Width="180"
+                                                 Text="{Binding Answer1, UpdateSourceTrigger=PropertyChanged}" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
                                     </StackPanel>
                                 </Border>
                                 <Border BorderBrush="{Binding IsRight2, Converter={StaticResource CorrectBrush}}"
@@ -165,8 +163,8 @@
                                     <StackPanel Orientation="Horizontal">
                                         <RadioButton GroupName="{Binding Id}" VerticalAlignment="Center"
                                                      IsChecked="{Binding IsRight2, Mode=TwoWay}"/>
-                                        <TextBox Style="{StaticResource NeonTextBox}" Width="180"
-                                                 Text="{Binding Answer2, UpdateSourceTrigger=PropertyChanged}"/>
+                                        <TextBox Style="{StaticResource BlueTextBox}" Width="180"
+                                                 Text="{Binding Answer2, UpdateSourceTrigger=PropertyChanged}" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
                                     </StackPanel>
                                 </Border>
                                 <Border BorderBrush="{Binding IsRight3, Converter={StaticResource CorrectBrush}}"
@@ -175,8 +173,8 @@
                                     <StackPanel Orientation="Horizontal">
                                         <RadioButton GroupName="{Binding Id}" VerticalAlignment="Center"
                                                      IsChecked="{Binding IsRight3, Mode=TwoWay}"/>
-                                        <TextBox Style="{StaticResource NeonTextBox}" Width="180"
-                                                  Text="{Binding Answer3, UpdateSourceTrigger=PropertyChanged}"/>
+                                        <TextBox Style="{StaticResource BlueTextBox}" Width="180"
+                                                  Text="{Binding Answer3, UpdateSourceTrigger=PropertyChanged}" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -191,9 +189,9 @@
 
             <!-- Нижние кнопки -->
             <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-                <Button Content="Добавить вопрос" Style="{StaticResource NeonButton}" Click="Add_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
-                <Button Content="Сохранить" Style="{StaticResource NeonButton}" Click="Save_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
-                <Button Content="Протестировать" Style="{StaticResource NeonButton}" Click="Test_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
+                <Button Content="Добавить вопрос" Style="{StaticResource BlueButton}" Click="Add_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
+                <Button Content="Сохранить" Style="{StaticResource BlueButton}" Click="Save_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
+                <Button Content="Протестировать" Style="{StaticResource BlueButton}" Click="Test_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
             </StackPanel>
 
 
